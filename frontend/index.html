@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="/src/style.css" rel="stylesheet">
+  <title>Student Task List</title>
+</head>
+
+<body class="p-5">
+
+  <div class="flex justify-center p-5 text-4xl ">Student Task List</div>
+  <section class="flex justify-end">
+    <button class="p-5 border-green-200 border js-add-task">Add Task</button>
+  </section>
+
+  <section class="parent-task-container grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-4 gap-4 ">
+    <div class="border p-4 rounded">
+      <h2 class="font-bold mb-2">Pending</h2>
+    </div>
+
+    <div class="border p-4 rounded">
+      <h2 class="font-bold mb-2">To Do</h2>
+    </div>
+
+    <div class="border p-4 rounded">
+      <h2 class="font-bold mb-2">Ongoing</h2>
+    </div>
+
+    <div class="border p-4 rounded">
+      <h2 class="font-bold mb-2">Finish</h2>
+    </div>
+  </section>
+
+
+  <dialog class="add-task-dialog p-0 rounded-lg border m-auto w-[90%] md:w-[50%] lg:w-[50%] xl:w-[40%]"
+    id="task-dialog">
+
+    <form method="dialog" class="bg-white p-5 flex flex-col gap-5 ">
+      <section>
+        <header class="flex justify-between">
+          <p class="font-semibold">Add Task</p>
+
+          <button type="button" id="close-dialog" class="font-extrabold">
+            X
+          </button>
+
+        </header>
+
+        <div class="font-extralight text-gray-400">
+          Create a new class
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <div>
+          <p>Task Name *</p>
+          <input type="text" class="border p-1 w-full border-gray-300">
+        </div>
+
+        <div>
+          <p>Description</p>
+          <textarea class="border p-1 w-full border-gray-300"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <p>Status</p>
+            <select class="border p-1 w-full border-gray-300">
+              <option>Pending</option>
+              <option>To Do</option>
+              <option>Ongoing</option>
+              <option>Finish</option>
+            </select>
+          </div>
+
+          <div>
+            <p>Priority</p>
+            <select class="border p-1 w-full border-gray-300">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <p>Deadline</p>
+          <input type="date" class="border p-1 w-full border-gray-300">
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-2">
+        <button>
+          Submit
+        </button>
+        <button>
+          Cancel
+        </button>
+      </section>
+
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
